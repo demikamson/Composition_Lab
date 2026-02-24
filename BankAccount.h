@@ -2,6 +2,8 @@
 #define BANKACCOUNT_H
 
 #include <string>
+#include "Transaction.h"
+#include <vector>
 using namespace std;
 
 
@@ -12,6 +14,7 @@ private:
     string accountHolderName;
 protected:
     double balance;
+    vector <Transaction> transactionHistory;
 
 public:
     // Constructors
@@ -41,5 +44,7 @@ public:
     // Static Helper Methods
     static void printAccount(const BankAccount& account);
     static BankAccount createAccountFromInput();
+
+    void printHistory() const;
 };
 #endif // BANKACCOUNT_H

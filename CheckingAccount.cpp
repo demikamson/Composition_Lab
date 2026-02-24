@@ -12,6 +12,8 @@ void CheckingAccount::withdraw(double amount) {
     if (total >0 && total <= balance) {
         balance-= total;
         cout << "Withdrawal of $" << amount << " with transaction fee of $" << transactionFee << " fee successful. New balance: $" << balance << endl;
+        Transaction t("withdrawal", amount, "02/23/2025");
+        transactionHistory.push_back(t);
     }else{
         cout << "Invalid withdrawal amount. Amount must be greater than zero and less than or equal to the current balance." << endl;
     }

@@ -30,8 +30,9 @@ int main() {
         cout << "7. Display all accounts" << endl;
         cout << "8. Calculate Interest (Savings)" << endl;
         cout << "9. Compare two accounts" << endl;
-        cout << "10. Exit Program" << endl;
-        cout << "Select an option: (1-10)" << endl;
+        cout << "10. View Transaction History" << endl;
+        cout << "11. Exit Program" << endl;
+        cout << "Select an option: (1-11)" << endl;
         cin >> option;
 
         // Input validation for menu selection
@@ -51,6 +52,19 @@ int main() {
     string accNum;
     cin >> accNum;
     
+    bool exists = false;
+    for (int i = 0; i < accounts.size(); i++) {
+        if (accounts[i]->getAccountNumber() == accNum) {
+            exists = true;
+            break;
+        }
+    }
+    if (exists) {
+        cout << "Account number already exists. Please try again." << endl;
+        delete newAccount; // Clean up the empty object created at start of Case 1
+        break;
+    }
+
     cout << "Enter account holder name: ";
     string name;
     cin.ignore();
@@ -79,6 +93,18 @@ int main() {
     string accNum;
     cin >> accNum;
     
+    bool exists = false;
+    for (int i = 0; i < accounts.size(); i++) {
+        if (accounts[i]->getAccountNumber() == accNum) {
+            exists = true;
+            break;
+        }
+    }
+    if (exists) {
+        cout << "Account number already exists. Please try again." << endl;
+        break;
+    }
+
     cout << "Enter account holder name: ";
     string name;
     cin.ignore();
@@ -111,6 +137,18 @@ case 3: {
     string accNum;
     cin >> accNum;
     
+    bool exists = false;
+    for (int i = 0; i < accounts.size(); i++) {
+        if (accounts[i]->getAccountNumber() == accNum) {
+            exists = true;
+            break;
+        }
+    }
+    if (exists) {
+        cout << "Account number already exists. Please try again." << endl;
+        break;
+    }
+
     cout << "Enter account holder name: ";
     string name;
     cin.ignore();
@@ -316,6 +354,27 @@ case 9: {
 }
 
 case 10: {
+    // View Transaction History 
+    cout << "Enter account number: " << endl;
+    string accNum;
+    cin >> accNum;
+    int index = -1;
+
+    for (int i = 0; i < accounts.size(); i++) {
+        if (accounts[i]->getAccountNumber() == accNum){
+            index = i;
+            break;
+        }
+    }
+    
+    if (index == -1){
+        cout << "Account not found." << endl;
+    }else{
+        accounts[index]->printHistory();
+    }
+    break;
+}
+case 11: {
     // Clean up memory before exiting
     for (int i = 0; i < accounts.size(); i++) {
         delete accounts[i];  // Delete each pointer
@@ -327,6 +386,6 @@ case 10: {
                 cout << "Invalid option. Please try again." << endl;
                 break;
         }
-    } while (option != 10); // Loop until user chooses to exit
+    } while (option != 11); // Loop until user chooses to exit
     return 0;
 }

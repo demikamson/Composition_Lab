@@ -38,6 +38,8 @@ void BankAccount::deposit(double amount) {
     if (amount > 0) {
         balance += amount;
         cout << "Deposit of $" << amount << " successful. New balance: $" << balance << endl;
+        Transaction t("deposit", amount, "02/23/2025");
+        transactionHistory.push_back(t);
     } else {
         cout << "Invalid deposit amount. Amount must be greater than zero." << endl;
     }
@@ -47,6 +49,9 @@ void BankAccount::withdraw(double amount) {
     if (amount > 0 && amount <= balance) {
         balance -= amount;
         cout << "Withdrawal of $ " << amount << " successful. New balance: $" << balance << endl;
+
+        Transaction t("withdrawal", amount, "02/23/2025");
+        transactionHistory.push_back(t);
     } else {
         cout << "Invalid withdrawal amount. Amount must be greater than zero and less than or equal to the current balance." << endl;
     }
@@ -130,3 +135,17 @@ BankAccount BankAccount::createAccountFromInput() {
 
     return BankAccount(accNum, name, bal);
 }
+
+    void BankAccount::printHistory() const{
+        cout << "Transaction History for Account: " << accountNumber << endl;
+        if (transactionHistory.empty()){
+            cout << "No transactions found." << endl;
+            return;
+        
+        }
+        for (int i =0; i < transactionHistory.size(); i++){
+            cout << i+1 << ". "<< transactionHistory[i].type << " -$"<< transactionHistory[i].amount << " on " << transactionHistory[i].timestamp << endl;
+        
+        }
+    }
+    
